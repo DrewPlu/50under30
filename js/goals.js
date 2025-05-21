@@ -11,7 +11,7 @@ const goals = [
     { id: 10, title: "Do a 100+ mile hike", description: "Take a hike!", progress: "0", completed: false},
     { id: 11, title: "Catch and cook a fish", description: "Deli shoes", progress: "0", completed: false },
     { id: 12, title: "Send out holiday cards", description: "Send 25+! Ugly sweater optional", progress: "0", completed: false },
-    { id: 13, title: "Make the perfect kimchi", description: "Fermentation time", progress: "0", completed: false },
+    { id: 13, title: "Make the perfect pickle", description: "Pickle time", progress: "0", completed: false },
     { id: 14, title: "Make a DIY hardware project", description: "Put my skills to use and use my hands", progress: "0", completed: false },
     { id: 15, title: "Visit 20+ National Parks", description: "Before we destroy everything", progress: "0", completed: false },
     { id: 16, title: "Learn the Freebird solo", description: "Perform it in public, no mistakes!", progress: "0", completed: false },
