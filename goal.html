@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goal Details</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="text-align: center;">
+    <a href="index.html">Back to Goals</a>
+    <h1 id="goal-title"></h1>
+    <p id="goal-description"></p>
+    <p id="goal-progress"></p>
+    
+    <script src="./js/goals.js"></script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const goalId = parseInt(params.get('id'));
+        const goal = goals.find(goal => goal.id === goalId);
+        
+        if (goal) {
+            document.getElementById('goal-title').innerText = goal.title;
+            document.getElementById('goal-description').innerText = goal.description;
+            document.getElementById('goal-progress').innerText = `Progress: ${goal.progress}%`;    
+        } else {
+            document.body.innerHTML = '<h1>We can save that for when we turn 30 ;)</h1><a href="index.html">Back to Goals</a>';
+        }
+    </script>
+</body>
+</html>
