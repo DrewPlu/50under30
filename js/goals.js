@@ -24,7 +24,7 @@ const goals = [
     { id: 23, title: "Have a Michilin star meal", description: "I just want to feel fancy", progress: "0", completed: false },
     { id: 24, title: "Solve a Rubix Cube", description: "Only counts if you do it in under 5 minutes", progress: "0", completed: false },
     { id: 25, title: "Put both palms flat on the floor", description: "Flexibility level up", progress: "0", completed: false },
-    { id: 26, title: "Do 50 pushups ina row", description: "No cheating!", progress: "30", completed: false },
+    { id: 26, title: "Do 50 pushups in a row", description: "No cheating!", progress: "30", completed: false },
     { id: 27, title: "Learn to play chess", description: "Win a real game or two while you're at it", progress: "0", completed: false },
     { id: 28, title: "Write something and publish it", description: "Become an author", progress: "0", completed: false },
     { id: 29, title: "Win an award", description: "I would like to thank...", progress: "0", completed: false },
@@ -47,6 +47,6 @@ const goals = [
     { id: 46, title: "Be able to identify 10 constellations", description: "Master the night sky", progress: "0", completed: false },
     { id: 47, title: "Do an ass to floor squat", description: "Asian squat, slav squat, wahtever. Ass to ground.", progress: "0", completed: false },
     { id: 48, title: "Complete a race", description: "Train and try! No walking a 5k here", progress: "0", completed: false },
-    { id: 49, title: "Plant a tree", description: "Tree hugger hippie", progress: "0", completed: false },
-    { id: 50, title: "Make fire", description: "No matches or lighters!", progress: "0", completed: false}
+    { id: 49, title: "Plant a tree", description: "Tree hugger hippie", progress: "100", completed: true },
+    { id: 50, title: "Get a life list of 200+ birds", description: "Birding king!", progress: "0", completed: false}
 ];
