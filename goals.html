@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Goals</title>
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon">
+    <style>
+      .container { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+      .header { text-align: center; }
+    </style>
+  </head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>All Goals</h1>
+      <p><a href="index.html">Back to Home</a></p>
+    </div>
+    <ol id="goals-list" class="floating-list" aria-label="Goals list"></ol>
+  </div>
+
+  <script src="./js/goals.js"></script>
+  <script>
+    (function renderGoalsList(){
+      const list = document.getElementById('goals-list');
+      goals.forEach(goal => {
+        const li = document.createElement('li');
+        li.className = 'goal-item';
+        const a = document.createElement('a');
+        a.href = `goal.html?id=${goal.id}`;
+        a.className = 'goal-link item-content';
+
+        const num = document.createElement('span');
+        num.className = 'number';
+        num.textContent = String(goal.id).padStart(2, '0');
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'goal-title';
+        titleSpan.textContent = goal.title;
+
+        a.appendChild(num);
+        a.appendChild(titleSpan);
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+    })();
+  </script>
+</body>
+</html>
