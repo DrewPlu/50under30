@@ -2,50 +2,82 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Goals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSS/style.css">
-    <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon">
-    <style>
-      .container { max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
-      .header { text-align: center; }
-    </style>
-  </head>
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <title>Progress · 50before30</title>
+</head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>All Goals</h1>
-      <p><a href="index.html">Back to Home</a></p>
-    </div>
-    <ol id="goals-list" class="floating-list" aria-label="Goals list"></ol>
-  </div>
+    <main>
+        <p class="summary" id="summary"></p>
+        <div class="overall-bar" id="overall"></div>
+        <div class="filters" id="filters" aria-label="Filter goals"></div>
+        <ol class="goal-rows" id="goals-list" aria-label="Goals list"></ol>
+    </main>
 
-  <script src="./js/goals.js"></script>
-  <script>
-    (function renderGoalsList(){
-      const list = document.getElementById('goals-list');
-      goals.forEach(goal => {
-        const li = document.createElement('li');
-        li.className = 'goal-item';
-        const a = document.createElement('a');
-        a.href = `goal.html?id=${goal.id}`;
-        a.className = 'goal-link item-content';
+    <script src="js/goals.js"></script>
+    <script src="js/site.js"></script>
+    <script>
+        document.getElementById('summary').innerHTML = summaryHTML(goals);
 
-        const num = document.createElement('span');
-        num.className = 'number';
-        num.textContent = String(goal.id).padStart(2, '0');
+        const overall = goals.reduce((sum, g) => sum + g.progress, 0) / goals.length;
+        document.getElementById('overall').innerHTML = barHTML({ progress: overall, status: '' });
 
-        const titleSpan = document.createElement('span');
-        titleSpan.className = 'goal-title';
-        titleSpan.textContent = goal.title;
+        const filters = [
+            { label: 'All', test: () => true },
+            { label: 'In progress', test: g => g.status === 'in-progress' },
+            { label: 'Done', test: g => g.status === 'done' },
+            { label: 'Not started', test: g => g.status === 'not-started' }
+        ];
+        [...new Set(goals.map(g => g.category))].sort().forEach(cat =>
+            filters.push({ label: cat, test: g => g.category === cat }));
 
-        a.appendChild(num);
-        a.appendChild(titleSpan);
-        li.appendChild(a);
-        list.appendChild(li);
-      });
-    })();
-  </script>
+        const list = document.getElementById('goals-list');
+        const bar = document.getElementById('filters');
+
+        function render(filter) {
+            list.innerHTML = '';
+            goals.filter(filter.test).forEach(goal => {
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = 'goal.html?id=' + goal.id;
+
+                const num = document.createElement('span');
+                num.className = 'num';
+                num.textContent = String(goal.id).padStart(2, '0');
+
+                const title = document.createElement('span');
+                title.textContent = goal.title;
+                const cat = document.createElement('span');
+                cat.className = 'cat';
+                cat.textContent = goal.category + ' · ' + STATUS_LABEL[goal.status];
+                title.appendChild(cat);
+
+                const barWrap = document.createElement('span');
+                barWrap.innerHTML = barHTML(goal);
+
+                const pct = document.createElement('span');
+                pct.className = 'pct';
+                pct.textContent = formatPct(goal.progress);
+
+                a.append(num, title, barWrap, pct);
+                li.appendChild(a);
+                list.appendChild(li);
+            });
+            [...bar.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === filter.label)));
+        }
+
+        filters.forEach(f => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = f.label;
+            b.addEventListener('click', () => render(f));
+            bar.appendChild(b);
+        });
+        render(filters[0]);
+    </script>
 </body>
 </html>

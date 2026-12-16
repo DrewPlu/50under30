@@ -2,29 +2,52 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Goal Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <title>Goal · 50before30</title>
 </head>
 <body>
-    <a href="index.html">Back to Goals</a>
-    <h1 id="goal-title"></h1>
-    <p id="goal-description"></p>
-    <p id="goal-progress"></p>
-    
-    <script src="./js/goals.js"></script>
+    <main class="goal-page" id="goal"></main>
+
+    <script src="js/goals.js"></script>
+    <script src="js/site.js"></script>
     <script>
-        const params = new URLSearchParams(window.location.search);
-        const goalId = parseInt(params.get('id'));
-        const goal = goals.find(goal => goal.id === goalId);
-        
+        const goalId = parseInt(new URLSearchParams(location.search).get('id'), 10);
+        const goal = goals.find(g => g.id === goalId);
+        const root = document.getElementById('goal');
+
+        function esc(s) {
+            const d = document.createElement('div');
+            d.textContent = s;
+            return d.innerHTML;
+        }
+
         if (goal) {
-            document.getElementById('goal-title').innerText = goal.title;
-            document.getElementById('goal-description').innerText = goal.description;
-            document.getElementById('goal-progress').innerText = `Progress: ${goal.progress}%`;    
+            document.title = goal.title + ' · 50before30';
+            const prev = goals.find(g => g.id === goal.id - 1);
+            const next = goals.find(g => g.id === goal.id + 1);
+            root.innerHTML =
+                '<p class="goal-number">' + goal.id + ' of ' + goals.length + '</p>' +
+                '<h1>' + esc(goal.title) + '</h1>' +
+                '<p class="description">' + esc(goal.description) + '</p>' +
+                '<dl class="facts">' +
+                    '<dt>Status</dt><dd><span class="status-pill ' + goal.status + '">' + STATUS_LABEL[goal.status] + '</span></dd>' +
+                    '<dt>Progress</dt><dd>' + formatPct(goal.progress) + '</dd>' +
+                    (goal.doneWhen ? '<dt>Done when</dt><dd>' + esc(goal.doneWhen) + '</dd>' : '') +
+                    '<dt>Category</dt><dd>' + esc(goal.category) + '</dd>' +
+                '</dl>' +
+                barHTML(goal) +
+                '<nav class="pager">' +
+                    (prev ? '<a href="goal.html?id=' + prev.id + '">← ' + esc(prev.title) + '</a>' : '<span></span>') +
+                    (next ? '<a href="goal.html?id=' + next.id + '">' + esc(next.title) + ' →</a>' : '<span></span>') +
+                '</nav>';
         } else {
-            document.body.innerHTML = '<h1>We can save that for when we turn 30 ;)</h1><a href="index.html">Back to Goals</a>';
+            root.innerHTML = '<div class="not-found"><h1>We can save that for when we turn 30 ;)</h1>' +
+                '<p><a href="index.html">Back to the list</a></p></div>';
         }
     </script>
 </body>

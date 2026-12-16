@@ -3,25 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="CSS/style.css">
-    <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <meta name="description" content="50 things to do before I turn 30, and how far along each one is.">
     <title>50before30</title>
 </head>
 <body>
-    <h1>50before30</h1>
-    <ol id="goal-list"></ol>
-    
-    <script src="./js/goals.js"></script>
+    <main>
+        <p class="summary" id="summary"></p>
+        <ol class="big-list" id="goal-list"></ol>
+    </main>
+
+    <script src="js/goals.js"></script>
+    <script src="js/site.js"></script>
     <script>
-        const goalList = document.getElementById('goal-list');
+        document.getElementById('summary').innerHTML = summaryHTML(goals);
+
+        const list = document.getElementById('goal-list');
         goals.forEach(goal => {
             const li = document.createElement('li');
+            li.className = goal.status;
+
             const a = document.createElement('a');
-            a.href = `goal.html?id=${goal.id}`;
-            a.target = '_blank';
-            a.textContent = goal.title;
+            a.href = 'goal.html?id=' + goal.id;
+
+            const num = document.createElement('span');
+            num.className = 'num';
+            num.textContent = goal.id + ':';
+
+            const title = document.createElement('span');
+            title.className = 'title';
+            title.textContent = goal.title;
+
+            a.append(num, title);
+
+            if (goal.status !== 'not-started') {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = goal.status === 'done' ? '✓ done' : formatPct(goal.progress);
+                a.appendChild(tag);
+            }
+
             li.appendChild(a);
-            goalList.appendChild(li);
+            list.appendChild(li);
         });
     </script>
 </body>
